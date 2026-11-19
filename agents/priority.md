@@ -1,31 +1,42 @@
 # Priority
 
-**Owner:** agent. This file is the ordered list of work. Session notes live on the plan.
+When to use: The orchestrator is choosing the next plan.
 
-Work on `master`. Push and commit when asked. A prompt of Continue
-works this list from the top. How that turn runs is catalog
-`general.md`.
+**Owner:** agent. This file is the ordered list of plans.
 
-Open rows in [`conflicts.md`](./conflicts.md) that have no resolving
-plan must get a plan on this list.
+Work on `master`. The next plan is chosen as
+[`plans/README.md`](plans/README.md) Rank says. How that turn
+runs is [`roles/orchestrator.md`](roles/orchestrator.md). An
+agent with no role does not open this file.
 
-## Next session
+A waiting plan stays under its rank. The notes say why. Skip it.
 
-1. [complete-v0.1.4-v0.7.0-migration](./plans/complete-v0.1.4-v0.7.0-migration.md).
-   Rank 5. Do this before every other plan. Move this
-   repo onto agent-handbook, translate the plans, then
-   triage the queue.
+## 5 top
 
-(first plan to open)
+| Plan | Notes |
+| --- | --- |
+| *(none)* | |
 
-## Active
+## 4 high
+
+| Plan | Notes |
+| --- | --- |
+| *(none)* | |
+
+## 3 medium
+
+| Plan | Notes |
+| --- | --- |
+| [explore-project](plans/explore-project/plan.md) | Not waiting. The guide and project file already hold the map. Still open: script results, a one-line pitch, and the hero-demo decision. |
+
+## 2 low
 
 | Plan | Notes |
 | --- | --- |
 | *(none yet)* | |
 
-## Waiting (human)
+## 1 optional
 
-| Plan | Why |
+| Plan | Notes |
 | --- | --- |
-| *(none)* | |
+| *(none yet)* | |

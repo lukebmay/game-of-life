@@ -1,17 +1,28 @@
-# Project: game-of-life
+# Project
 
-## Overview
+**Owner:** human. Agents may propose edits; apply only with explicit permission.
+
+**This is the only file you must fill out after `agent-handbook init`.**
+
+## What this is
 
 Conway's Game of Life as a portfolio page for Luke May. Visitors edit
 a cell board and run generations in the browser. The app is React,
 TypeScript, and Vite. This repo does not name a deploy URL.
 
-**Next:** [`agents/priority.md`](priority.md).
+How it is built: [`architecture.md`](./architecture.md). Words:
+[`glossary.md`](./glossary.md). Product checks:
+[`acceptance.md`](./acceptance.md). Bugs:
+[`issues.md`](./issues.md).
 
 ## Stack
 
 React, TypeScript, and Vite. Zustand holds the board and the app
 settings. Tailwind CSS and daisyUI style the page.
+
+## Conventions
+
+None named.
 
 ## Scripts
 
@@ -27,4 +38,4 @@ Names match `package.json`. Run them with npm:
 - `rebuild` runs `clean`, then `build`.
 
 How a click or a tick becomes the next board is
-[`architecture.md`](architecture.md).
+[`architecture.md`](./architecture.md).
