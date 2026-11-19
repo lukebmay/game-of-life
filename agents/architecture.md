@@ -192,6 +192,38 @@ The `vite` dependency and the npm `overrides` field both pin
 There is no plugin API. A new behavior is a change to the layers above,
 not a registration hook.
 
+## Scripts
+
+`scripts/dev.sh` execs `node_modules/.bin/vite` on 127.0.0.1 port
+5173. It does not call `npm run dev`. That npm script is this file,
+so calling it from here would start the script again. The process
+stays in the foreground until Ctrl+C. `--port N` and `--port=N`
+override the port. Extra arguments after the known flags go to
+Vite. `--help` and `--version` exit 0 and do not start the server.
+If the Vite binary is missing, the script exits 127 and tells you
+to run `npm install` in this directory.
+
+`scripts/build.sh` runs `npm run rebuild`. Rebuild runs `clean`,
+then `tsc -b`, then `vite build`. It does not call `npm run dev`.
+The `build`, `clean`, and `rebuild` entries in `package.json` stay.
+`deploy.sh` calls `build.sh` unless the location is `plan` or
+`--skip-build` is set.
+
+`scripts/test.sh` says that no tests are defined and exits 0.
+
+`scripts/deploy.sh` needs the lukemay.com monorepo. It exits 1 when
+`scripts/common.sh` is missing above this tree. Otherwise it builds
+`dist/`, then runs `rsync -avz --delete` of `dist/` to
+`luke@lukemay.com:/home/luke/www/game-of-life`. `--delete` applies
+only to that remote directory. `plan` prints that rsync and exits 0.
+It does not build and does not rsync. `dry-run` is the same rsync
+plus `--dry-run`, and it still contacts the host. `live` is the
+default. `--skip-build` rsyncs the existing `dist/` and does not
+rebuild.
+
+Why the rsync line is not copied into this tree: it lives in the
+monorepo's `scripts/common.sh`.
+
 ## Which file
 
 There is no `architecture/` directory. This file is the whole guide.
@@ -207,3 +239,4 @@ Open the section the task names.
 | Changing rows or columns | Control flow, Resize |
 | Stopping after a number of minutes | Control flow, Auto-pause |
 | Paths, persistence, theme, or the Vite pin | Notes |
+| Scripts, the Vite port, rebuild, or deploy | Scripts |

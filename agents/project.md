@@ -8,7 +8,8 @@
 
 Conway's Game of Life as a portfolio page for Luke May. Visitors edit
 a cell board and run generations in the browser. The app is React,
-TypeScript, and Vite. This repo does not name a deploy URL.
+TypeScript, and Vite. Deploy copies `dist/` to
+`luke@lukemay.com:/home/luke/www/game-of-life`.
 
 How it is built: [`architecture.md`](./architecture.md). Words:
 [`glossary.md`](./glossary.md). Product checks:

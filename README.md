@@ -4,7 +4,8 @@ Conway's Game of Life as a portfolio page for Luke May. A visitor
 edits a board of cells and watches generations run in the browser.
 The app is React, TypeScript, and Vite.
 
-This repo does not record a deploy URL. Run it locally.
+Deploy copies `dist/` to `luke@lukemay.com:/home/luke/www/game-of-life`.
+Run it locally.
 
 ## Install
 
