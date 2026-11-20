@@ -9,7 +9,7 @@ When to use: React components or app structure.
 
 **Precedence:** ESLint (react/typescript-eslint), Prettier, `tsconfig`, framework conventions (Next/Vite/Remix) override this file.
 
-JS: `agents/languages/javascript.md`. TS: `agents/languages/typescript.md`. UX principles: `agents/languages/web-frontend.md`.
+JS: `agents/languages/javascript.md`. TS: `agents/languages/typescript.md`. UX principles: `agents/languages/web-frontend.md`. Platform behavior: `agents/languages/modern-web.md`.
 
 ## Style
 
