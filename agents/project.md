@@ -12,6 +12,11 @@ a cell board and run generations in the browser. The app is React,
 TypeScript, and Vite. Deploy copies `dist/` to
 `luke@lukemay.com:/home/luke/www/game-of-life`.
 
+The document title is `Conway's Game of Life — Luke B. May`. The
+description is `Conway's Game of Life. Edit a cell board and run generations in the browser.`
+The canonical address is `https://lukemay.com/game-of-life/`. A
+shared link shows that title and that description.
+
 How it is built: [`architecture.md`](./architecture.md). Words:
 [`glossary.md`](./glossary.md). Product checks:
 [`acceptance.md`](./acceptance.md). Bugs:
