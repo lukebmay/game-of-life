@@ -52,7 +52,7 @@ const Grid: React.FC = () => {
           type="checkbox"
           className={clsx("toggle", "toggle-primary")}
           checked={isGridVisible}
-          onChange={(value_) => toggleIsGridVisible()}
+          onChange={() => toggleIsGridVisible()}
         />
         {isGridVisible ? "Yes" : "No"}
       </label>

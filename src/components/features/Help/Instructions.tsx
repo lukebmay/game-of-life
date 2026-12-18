@@ -22,67 +22,71 @@ const Instructions: React.FC = () => {
       .map(() => Array(size).fill(false));
   };
 
+  const setAlive = (grid: Board, row: number, col: number) => {
+    const line = grid[row];
+    if (line === undefined) return;
+    line[col] = true;
+  };
+
   const emptyGrid = createGrid(5);
   const singleCenter = createGrid(5);
-  singleCenter[2][2] = true;
+  setAlive(singleCenter, 2, 2);
 
   const neighborsExample = createGrid(5);
-  neighborsExample[1][1] = true;
-  neighborsExample[1][2] = true;
-  neighborsExample[1][3] = true;
-  neighborsExample[2][1] = true;
-  neighborsExample[2][3] = true;
-  neighborsExample[3][1] = true;
-  neighborsExample[3][2] = true;
-  neighborsExample[3][3] = true;
+  setAlive(neighborsExample, 1, 1);
+  setAlive(neighborsExample, 1, 2);
+  setAlive(neighborsExample, 1, 3);
+  setAlive(neighborsExample, 2, 1);
+  setAlive(neighborsExample, 2, 3);
+  setAlive(neighborsExample, 3, 1);
+  setAlive(neighborsExample, 3, 2);
+  setAlive(neighborsExample, 3, 3);
 
   const horizontalLine = createGrid(5);
-  horizontalLine[2][1] = true;
-  horizontalLine[2][2] = true;
-  horizontalLine[2][3] = true;
+  setAlive(horizontalLine, 2, 1);
+  setAlive(horizontalLine, 2, 2);
+  setAlive(horizontalLine, 2, 3);
 
   const verticalLine = gol.calculateNextState(horizontalLine);
 
   const underpopulationBefore = createGrid(5);
-  underpopulationBefore[1][2] = true;
-  underpopulationBefore[3][2] = true;
-  underpopulationBefore[3][3] = true;
+  setAlive(underpopulationBefore, 1, 2);
+  setAlive(underpopulationBefore, 3, 2);
+  setAlive(underpopulationBefore, 3, 3);
 
   const survivalBefore = createGrid(5);
-  survivalBefore[1][3] = true;
-  survivalBefore[2][2] = true;
-  survivalBefore[3][1] = true;
+  setAlive(survivalBefore, 1, 3);
+  setAlive(survivalBefore, 2, 2);
+  setAlive(survivalBefore, 3, 1);
 
   const survivalAfter = gol.calculateNextState(survivalBefore);
 
   const overpopulationBefore = createGrid(5);
-  overpopulationBefore[1][1] = true;
-  overpopulationBefore[2][1] = true;
-  overpopulationBefore[2][2] = true;
-  overpopulationBefore[2][3] = true;
-  overpopulationBefore[3][3] = true;
+  setAlive(overpopulationBefore, 1, 1);
+  setAlive(overpopulationBefore, 2, 1);
+  setAlive(overpopulationBefore, 2, 2);
+  setAlive(overpopulationBefore, 2, 3);
+  setAlive(overpopulationBefore, 3, 3);
 
   const overpopulationAfter = gol.calculateNextState(overpopulationBefore);
 
   const reproductionBefore = createGrid(5);
-  reproductionBefore[1][1] = true;
-  reproductionBefore[1][2] = true;
-  reproductionBefore[3][3] = true;
-
-  const reproductionAfter = gol.calculateNextState(reproductionBefore);
+  setAlive(reproductionBefore, 1, 1);
+  setAlive(reproductionBefore, 1, 2);
+  setAlive(reproductionBefore, 3, 3);
 
   const blockPattern = createGrid(4);
-  blockPattern[1][1] = true;
-  blockPattern[1][2] = true;
-  blockPattern[2][1] = true;
-  blockPattern[2][2] = true;
+  setAlive(blockPattern, 1, 1);
+  setAlive(blockPattern, 1, 2);
+  setAlive(blockPattern, 2, 1);
+  setAlive(blockPattern, 2, 2);
 
   const glider1 = createGrid(6);
-  glider1[1][2] = true;
-  glider1[2][3] = true;
-  glider1[3][1] = true;
-  glider1[3][2] = true;
-  glider1[3][3] = true;
+  setAlive(glider1, 1, 2);
+  setAlive(glider1, 2, 3);
+  setAlive(glider1, 3, 1);
+  setAlive(glider1, 3, 2);
+  setAlive(glider1, 3, 3);
 
   const glider2 = gol.calculateNextState(glider1);
   const glider3 = gol.calculateNextState(glider2);

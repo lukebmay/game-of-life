@@ -27,7 +27,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "allowUnreachableCode": false,
-    "noUncheckedIndexAccess": true,
+    "noUncheckedIndexedAccess": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitOverride": true, // add explicit `override` keyword
     "noErrorTruncation": false, // set to `true` to debug complex types

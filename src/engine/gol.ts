@@ -9,12 +9,23 @@
  */
 export type Board = Array<Array<boolean>>;
 
+const getCell = (board: Board, row: number, col: number): boolean => {
+  return board[row]?.[col] ?? false;
+};
+
+const setCell = (board: Board, row: number, col: number, alive: boolean): void => {
+  const line = board[row];
+  if (line === undefined) return;
+  line[col] = alive;
+};
+
 export const initEmptyBoard = (rows: number, cols: number): Board => {
   return Array.from({ length: rows }, () => Array(cols).fill(false));
 };
 
 export const calculateNextState = (board: Board): Board => {
-  const [rows, cols] = [board.length, board[0].length];
+  const rows = board.length;
+  const cols = board[0]?.length ?? 0;
   const nextBoard = initEmptyBoard(rows, cols);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -24,16 +35,16 @@ export const calculateNextState = (board: Board): Board => {
       const nextC = (c + 1) % cols;
 
       const livingNeighbors = [
-        board[prevR][prevC],
-        board[prevR][c],
-        board[prevR][nextC],
-        board[r][prevC],
-        // board[r][c], // self not a neighbor
-        board[r][nextC],
-        board[nextR][prevC],
-        board[nextR][c],
-        board[nextR][nextC],
-      ].reduce((acc, val, arr_) => {
+        getCell(board, prevR, prevC),
+        getCell(board, prevR, c),
+        getCell(board, prevR, nextC),
+        getCell(board, r, prevC),
+        // self is not a neighbor
+        getCell(board, r, nextC),
+        getCell(board, nextR, prevC),
+        getCell(board, nextR, c),
+        getCell(board, nextR, nextC),
+      ].reduce((acc, val) => {
         return acc + (val ? 1 : 0);
       }, 0);
 
@@ -42,13 +53,13 @@ export const calculateNextState = (board: Board): Board => {
       // Overpopulation: Any live cell with more than 3 live neighbors dies (as if by overcrowding).
       // Reproduction: Any dead cell with exactly 3 live neighbors becomes alive (as if by birth).
       if (livingNeighbors < 2) {
-        nextBoard[r][c] = false;
+        setCell(nextBoard, r, c, false);
       } else if (livingNeighbors > 3) {
-        nextBoard[r][c] = false;
+        setCell(nextBoard, r, c, false);
       } else if (livingNeighbors === 2) {
-        nextBoard[r][c] = board[r][c];
+        setCell(nextBoard, r, c, getCell(board, r, c));
       } else if (livingNeighbors === 3) {
-        nextBoard[r][c] = true;
+        setCell(nextBoard, r, c, true);
       }
     }
   }

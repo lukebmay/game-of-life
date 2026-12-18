@@ -24,7 +24,7 @@ export const defaults = {
 const validators = {
   rows: (value: number) => Number.isInteger(value) && value >= 10 && value <= 200,
   cols: (value: number) => Number.isInteger(value) && value >= 10 && value <= 200,
-  board: (value: Board) => value.length === rows && value[0].length === cols,
+  board: (value: Board) => value.length === rows && (value[0]?.length ?? 0) === cols,
 } satisfies ValidatorMap<typeof defaults>;
 
 const basicStateOps = generateGetSetReset(defaults, validators);
@@ -56,19 +56,23 @@ export const createBoardSlice: SliceCreator<BoardSlice, GameStore> = (set, get) 
     const percentage = useAppStore.getState().autoFillAlivePercentage;
 
     set((draft) => {
-      const rows = draft.board.length;
-      const cols = draft.board[0].length;
+      const rowCount = draft.board.length;
+      const colCount = draft.board[0]?.length ?? 0;
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rowCount; r++) {
+        const line = draft.board[r];
+        if (line === undefined) continue;
+        for (let c = 0; c < colCount; c++) {
           // Random alive cell based on percentage (0-100)
-          draft.board[r][c] = Math.random() * 100 < percentage;
+          line[c] = Math.random() * 100 < percentage;
         }
       }
     });
   },
   toggleCell: (row, col) =>
     set((draft) => {
-      draft.board[row][col] = !draft.board[row][col];
+      const line = draft.board[row];
+      if (line === undefined) return;
+      line[col] = !(line[col] ?? false);
     }),
 });

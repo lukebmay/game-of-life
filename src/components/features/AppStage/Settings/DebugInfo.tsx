@@ -36,7 +36,7 @@ const Settings: React.FC = () => {
           type="checkbox"
           className={clsx("toggle", "toggle-primary")}
           checked={isDebugInfoVisible}
-          onChange={(value_) => toggleIsDebugInfoVisible()}
+          onChange={() => toggleIsDebugInfoVisible()}
         />
         {isDebugInfoVisible ? "Yes" : "No"}
       </label>

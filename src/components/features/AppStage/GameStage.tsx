@@ -71,10 +71,14 @@ const GameStage: React.FC = () => {
     setBoard((prevBoard: EngineBoard) => {
       const newBoard = gol.initEmptyBoard(rows, cols);
       const minRows = Math.min(rows, prevBoard.length);
-      const minCols = Math.min(cols, prevBoard[0].length);
+      const minCols = Math.min(cols, prevBoard[0]?.length ?? 0);
       for (let r = 0; r < minRows; r++) {
+        const prevLine = prevBoard[r];
+        const nextLine = newBoard[r];
+        if (prevLine === undefined || nextLine === undefined) continue;
         for (let c = 0; c < minCols; c++) {
-          newBoard[r][c] = prevBoard[r][c];
+          const alive = prevLine[c];
+          if (alive !== undefined) nextLine[c] = alive;
         }
       }
       return newBoard;

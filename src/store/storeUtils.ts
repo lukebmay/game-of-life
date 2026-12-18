@@ -31,6 +31,12 @@ export type BasicStateKeys<T> = {
   [K in keyof T as T[K] extends boolean ? `disable${Capitalize<string & K>}` : never]: () => void;
 };
 
+const capitalize = (key: string): string => {
+  const first = key[0];
+  if (first === undefined) return key;
+  return first.toUpperCase() + key.slice(1);
+};
+
 export const generateGetSetReset =
   <T extends object>(defaults: T, validators: ValidatorMap<T> = {} as ValidatorMap<T>) =>
   (set: any, get: () => T) => ({
@@ -40,7 +46,7 @@ export const generateGetSetReset =
     ...(Object.fromEntries(
       Object.entries(defaults).map(([key]) => {
         const validator = validators[key as keyof T];
-        const setterName = `set${key[0].toUpperCase() + key.slice(1)}`;
+        const setterName = `set${capitalize(key)}`;
 
         return [
           setterName,
@@ -60,7 +66,7 @@ export const generateGetSetReset =
     // Resetters
     ...(Object.fromEntries(
       Object.keys(defaults).map((key) => [
-        `reset${key[0].toUpperCase() + key.slice(1)}`,
+        `reset${capitalize(key)}`,
         () =>
           set((draft: T) => {
             (draft as any)[key] = defaults[key as keyof T];
@@ -73,7 +79,7 @@ export const generateGetSetReset =
       Object.entries(defaults)
         .filter(([, v]) => typeof v === "boolean")
         .map(([key]) => [
-          `toggle${key[0].toUpperCase() + key.slice(1)}`,
+          `toggle${capitalize(key)}`,
           () =>
             set((draft: T) => {
               (draft as any)[key] = !(draft as any)[key];
@@ -86,7 +92,7 @@ export const generateGetSetReset =
       Object.entries(defaults)
         .filter(([, v]) => typeof v === "boolean")
         .flatMap(([key]) => {
-          const cap = key[0].toUpperCase() + key.slice(1);
+          const cap = capitalize(key);
           return [
             [
               `enable${cap}`,
