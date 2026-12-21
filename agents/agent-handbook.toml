@@ -1,0 +1,20 @@
+ids = [
+  "ansi-colors",
+  "comments",
+  "documentation",
+  "git",
+  "human-config",
+  "bash",
+  "css",
+  "html",
+  "javascript",
+  "react",
+  "typescript",
+  "web-frontend",
+  "markdown",
+  "scripting",
+  "security",
+  "testing",
+]
+
+kits = []
