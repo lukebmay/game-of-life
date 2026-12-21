@@ -1,6 +1,8 @@
 ---
 title: TypeScript
 order: 200
+requires:
+  - installed/languages/javascript.md
 ---
 
 # TypeScript

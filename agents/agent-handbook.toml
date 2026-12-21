@@ -15,6 +15,7 @@ ids = [
   "scripting",
   "security",
   "testing",
+  "modern-web",
 ]
 
 kits = []

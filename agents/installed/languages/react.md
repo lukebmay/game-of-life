@@ -1,6 +1,9 @@
 ---
 title: React
 order: 200
+requires:
+  - installed/languages/web-frontend.md
+  - installed/languages/modern-web.md
 ---
 
 # React
