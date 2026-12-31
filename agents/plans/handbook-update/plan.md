@@ -4,9 +4,9 @@
 
 ## Goal
 
-game-of-life's installed handbook is catalog 0.9.33. Before this
-update it was 0.9.28. A later agent reads
-`agent-handbook changelog 0.9.28` and brings the code in line
+game-of-life's installed handbook is catalog 0.9.36. Before this
+update it was 0.9.33. A later agent reads
+`agent-handbook changelog 0.9.33` and brings the code in line
 with that range. Skip the `0.9.28` heading. That install already
 happened. A newer entry replaces an older one on the same rule.
 This plan does not make those product edits. It does not copy
@@ -24,7 +24,7 @@ is `agent-handbook changelog 0.9.28`, after the `0.9.28` heading.
 ## Checks
 
 `catalog_version` in `agents/installed/.meta.toml` is
-`0.9.33`. Root `AGENTS.md` names
+`0.9.36`. Root `AGENTS.md` names
 `agents/installed/handbook.md`. That file is installed.
 `agents/handbook.md` is gone. It had no `extends:`.
 `agent-handbook update` did not pass `--all` or `--force`.
@@ -108,3 +108,28 @@ hero-demo decision. `architecture.md` still describes this
 product and says not to redraw it as a snapshot of
 leftovers. The plan was left. Nothing was dropped, and no
 issue was closed.
+
+## Catalog 0.9.36
+
+The installed catalog is 0.9.36. Before this update it was
+0.9.33. A later agent reads `agent-handbook changelog 0.9.33`.
+A newer entry replaces an older one on the same rule. This
+plan does not make product edits.
+
+`0.9.36` replaces the 0.9.29 close. A nest pass does not
+close a miss the person still sees. That sighting does not
+become a new row.
+
+The developer stops when the edit is named. The symbol
+search stays in the repository. The review is the diff.
+Those sentences were added to the role files. The files
+were not replaced. A sentence the project added stays.
+
+`0.9.34` and `0.9.35` are the facts seed. A rewritten
+`architecture/facts.md` was left as it is. This update did
+not create `agents/architecture.md`.
+
+`plans/README.md` is rewritten, so the disposable-pass
+seed was not copied over it. Where that file already
+keeps a miss open when the person still sees it, that
+sentence stays.
