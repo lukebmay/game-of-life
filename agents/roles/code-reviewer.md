@@ -28,8 +28,7 @@ still walks the symbols the diff touched, then their
 callers, then tests that mention those names. The walk
 stays inside this repository. It does not stop at the
 first name there. A rename, and a mention that
-cannot be affected, are not that test. A behavior change
-gets a tester.
+cannot be affected, are not that test.
 
 A defect comes back with the remedy. Do not rewrite the change
 yourself unless the brief tells you to fix a named defect.
@@ -41,8 +40,13 @@ is not left only in the note. The orchestrator files a bug from
 that report before the work ends. A preference with no broken
 check stays a note.
 
-Re-run the named checks. If the brief names a product check and
-that check has no test, say so.
+The reviewer, when the code looks like it might be
+wrong, runs a test to confirm that problem. A named
+check the note does not show passing is one reason to
+suspect that. The reviewer does not run the suite as a
+routine, and does not run the developer's checks again
+when the note already shows them passing. If the brief
+names a product check and that check has no test, say so.
 
 Suggest cleanup only on the changed code, and only when the name,
 the structure, or the algorithm would mislead the next reader.
